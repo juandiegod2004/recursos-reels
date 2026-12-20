@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 repos para agentes</title>
+<meta name="claude:search" content="Página de enlaces con 7 repositorios de GitHub para agentes de IA. Cada tarjeta trae el nombre, una descripción corta, el enlace a GitHub y un botón para copiar el comando git clone. Arriba, una constelación animada conecta los 7 repositorios con un agente central. Funciona como un link en bio o una lista de recursos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf5);--mute:light-dark(#5d5f6b,#9ea0b4);--line:light-dark(#e3e4ea,#23253a);--blue:light-dark(#1d2bd8,#7d87ff);--card:light-dark(#f6f7fb,#141629);--field:#1d2bd8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--field);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font:700 clamp(34px,5vw,52px)/1.05 Spectral,Georgia,serif;margin:0 0 16px}
+header p{margin:0 0 22px;max-width:44ch;color:#dfe2ff;font-size:17px}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#1d2bd8;font-weight:600;text-decoration:none;transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.cta:focus-visible,button:focus-visible,.card a:focus-visible{outline:3px solid #ffb800;outline-offset:3px}
+svg#map{width:100%;height:auto;display:block;overflow:visible}
+#map .ln{stroke:#8f97ff;stroke-width:1.5;fill:none;stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.2s ease forwards}
+#map .pulse{fill:none;stroke:#fff;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 2.6s ease-out infinite}
+#map .nd{cursor:pointer}
+#map .nd circle.dot{fill:#fff;transition:r .2s}
+#map .nd:hover circle.dot,#map .nd:focus circle.dot{r:24}
+#map .nd text{font:700 15px Spectral,serif;fill:#1d2bd8;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#map .lb{font:500 13px Inter,sans-serif;fill:#dfe2ff;text-anchor:middle}
+#map .core{fill:#0b1590}
+#map .core-t{font:600 14px Inter,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+#map .pop{opacity:0;animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards;transform-box:fill-box;transform-origin:center}
+#map .spark{fill:#ffb800}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+main .wrap>h2{font:700 clamp(26px,3.2vw,36px)/1.1 Spectral,Georgia,serif;margin:0 0 8px}
+main .wrap>p{margin:0 0 28px;color:var(--mute)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;list-style:none;margin:0;padding:0}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line);animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 18px 40px -22px var(--blue)}
+.card.hl{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue)}
+.top{display:flex;align-items:center;gap:14px}
+.n{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font:700 20px Spectral,serif}
+.card h3{margin:0;font:700 21px/1.15 Spectral,Georgia,serif}
+.repo{margin:0;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.card p.d{margin:0;flex:1}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.row a,.row button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.row a{background:var(--blue);color:#fff;border:0}
+.row a svg{transition:transform .2s}
+.row a:hover svg{transform:translate(3px,-3px)}
+.row button{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row button:hover{border-color:var(--blue)}
+.row button.ok{border-color:var(--blue);color:var(--blue)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{margin:0}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card,#map .pop{opacity:1}#map .ln{stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>7 repositorios de GitHub para darle superpoderes a tu agente de IA</h1>
+      <p>Navegador, memoria, ciencia, ciberseguridad, contexto, buenas prácticas y diagramas. Toca un número para ir directo a ese repositorio.</p>
+      <a class="cta" href="#lista">Ver los 7 enlaces ↓</a>
+    </div>
+    <svg id="map" viewBox="0 0 520 440" role="img" aria-label="Mapa de los 7 repositorios conectados a un agente central"></svg>
+  </div>
+</header>
+
+<main class="band" id="lista">
+  <div class="wrap">
+    <h2>Los enlaces</h2>
+    <p>Abre el repositorio o copia el comando para clonarlo en tu computador.</p>
+    <ul id="list"></ul>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Los repositorios son de sus autores. El de ciberseguridad es un proyecto de la comunidad, no oficial de Anthropic. Awesome Harness Engineering es una lista de lectura, no se instala.</p>
+  </div>
+</footer>
+
+<script>
+{
+const R=[
+ {t:'Agent Browser',r:'vercel-labs/agent-browser',l:'Navegador',d:'Le da a tu agente un navegador que puede abrir páginas, hacer clic, llenar formularios y leer lo que ve.'},
+ {t:'Agent Memory',r:'obidel/agentmemory',l:'Memoria',d:'Memoria persistente para agentes, hecha con Next.js y Supabase, para que recuerde entre conversaciones.'},
+ {t:'Scientific Agent Skills',r:'K-Dense-AI/scientific-agent-skills',l:'Ciencia',d:'Habilidades listas para investigación: biología, química, análisis de datos y bases científicas.'},
+ {t:'Cybersecurity Skills',r:'mukul975/Anthropic-Cybersecurity-Skills',l:'Seguridad',d:'Colección de habilidades de ciberseguridad para agentes, creada por la comunidad.'},
+ {t:'OpenViking',r:'volcengine/OpenViking',l:'Contexto',d:'Base de contexto para agentes: organiza memoria, recursos y habilidades como si fueran archivos.'},
+ {t:'Awesome Harness Engineering',r:'walkinglabs/awesome-harness-engineering',l:'Guía',d:'Lista curada de artículos y herramientas para construir el "arnés" que hace funcionar bien a un agente.'},
+ {t:'Diagram Design',r:'cathrynlavery/diagram-design',l:'Diagramas',d:'Habilidad para que tu agente diseñe diagramas claros y bonitos a partir de una descripción.'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arrow='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+
+const list=document.getElementById('list');
+list.innerHTML=R.map((x,i)=>`<li class="card" id="r${i+1}" style="animation-delay:${.15+i*.09}s">
+ <div class="top"><span class="n">${i+1}</span><div><h3>${esc(x.t)}</h3><p class="repo">github.com/${esc(x.r)}</p></div></div>
+ <p class="d">${esc(x.d)}</p>
+ <div class="row"><a href="https://github.com/${esc(x.r)}" target="_blank" rel="noopener">Abrir en GitHub ${arrow}</a><button type="button" id="c${i+1}" data-i="${i}">Copiar git clone</button></div>
+</li>`).join('');
+
+list.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-i]');if(!b)return;
+  const cmd='git clone https://github.com/'+R[b.dataset.i].r+'.git';
+  try{await navigator.clipboard.writeText(cmd);b.textContent='¡Copiado!';b.classList.add('ok')}
+  catch(err){b.textContent=cmd}
+  setTimeout(()=>{b.textContent='Copiar git clone';b.classList.remove('ok')},1800);
+});
+
+const svg=document.getElementById('map'),cx=260,cy=210,rad=165,ns='http://www.w3.org/2000/svg';
+let h='';
+const pts=R.map((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/7;return[cx+rad*Math.cos(a),cy+rad*Math.sin(a)]});
+pts.forEach(([x,y],i)=>{h+=`<path class="ln" d="M${cx} ${cy} L${x.toFixed(1)} ${y.toFixed(1)}" style="animation-delay:${i*.12}s"/>`});
+pts.forEach(([x,y],i)=>{h+=`<path class="ln" d="M${x.toFixed(1)} ${y.toFixed(1)} L${pts[(i+1)%7][0].toFixed(1)} ${pts[(i+1)%7][1].toFixed(1)}" style="opacity:.35;animation-delay:${.9+i*.08}s"/>`});
+h+=`<g class="pop" style="animation-delay:0s"><circle class="core" cx="${cx}" cy="${cy}" r="46"/><circle class="pulse" cx="${cx}" cy="${cy}" r="46"/><text class="core-t" x="${cx}" y="${cy}">Tu agente</text></g>`;
+pts.forEach(([x,y],i)=>{
+  const below=y>cy+20, ly=below?y+40:y-34;
+  h+=`<g class="nd pop" tabindex="0" role="link" aria-label="Ir a ${esc(R[i].t)}" data-i="${i}" style="animation-delay:${.3+i*.12}s">
+   <circle class="pulse" cx="${x}" cy="${y}" r="20" style="animation-delay:${1.5+i*.35}s"/>
+   <circle class="dot" cx="${x}" cy="${y}" r="20"/><text x="${x}" y="${y}">${i+1}</text>
+   <text class="lb" x="${x}" y="${ly}">${esc(R[i].l)}</text></g>`;
+});
+h+=`<circle class="spark" r="5"><animateMotion dur="5s" repeatCount="indefinite" path="M${pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')} Z"/></circle>`;
+svg.innerHTML=h;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)svg.querySelector('.spark')?.remove();
+
+const go=i=>{const c=document.getElementById('r'+(+i+1));c.scrollIntoView({block:'center'});c.classList.add('hl');setTimeout(()=>c.classList.remove('hl'),1600)};
+svg.addEventListener('click',e=>{const g=e.target.closest('.nd');if(g)go(g.dataset.i)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(g.dataset.i)}});
+
+addEventListener('claude:export',e=>e.detail.setRows('#list',R.map((x,i)=>({'#':String(i+1),'Repositorio':x.t,'Descripción':x.d,'Enlace':'https://github.com/'+x.r}))));
+}
+</script>
+</body>
+</html>
